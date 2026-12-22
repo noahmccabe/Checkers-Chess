@@ -2041,8 +2041,8 @@ function renderSetup() {
   h += `<details class="rules"${g !== 'chess' ? ' open' : ''}><summary>Rules &amp; variants</summary>${rulesHTML()}</details>`;
   if (SU.mode !== 'online') {
     h += `<button class="btn go" id="suPlay" style="width:100%;margin-top:14px">Play</button>`;
-  h += `<p class="muted" style="font-size:12px;margin:12px 0 0;text-align:center">Fan project, not affiliated with Chess.com · <button class="lnk" id="suAbout">About</button></p>`;
   }
+  h += `<p class="muted" style="font-size:12px;margin:12px 0 0;text-align:center">Fan project, not affiliated with Chess.com · <button class="lnk" id="suAbout">About</button></p>`;
   el.innerHTML = h;
   const re = keep => { saveSU(); renderSetup(); };
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { SU.game = b.dataset.g; if (SU.game === 'checkers4' && SU.rules.size !== 8) { SU.rules.size = 8; } re(); });
@@ -2054,7 +2054,7 @@ function renderSetup() {
   bindRules(el, redraw => { saveSU(); if (redraw) renderSetup(); else drawPreview(); });
   const f = el.querySelector('#suFlip'); if (f) f.onchange = () => { D.settings.autoFlip = f.checked; save(); };
   const p = el.querySelector('#suPlay'); if (p) p.onclick = async () => { const cfg = buildCfg(); if (cfg && await leaveCurrent()) startGame(cfg); };
-  el.querySelector('#suAbout').onclick = showAbout;
+  const ab = el.querySelector('#suAbout'); if (ab) ab.onclick = showAbout;
   const bg = el.querySelector('#backGame'); if (bg) bg.onclick = () => show('game');
   const cr = el.querySelector('#suCreate'); if (cr) cr.onclick = () => { show('online'); Online.create(); };
   const jf = el.querySelector('#suJoin'); if (jf) jf.onsubmit = e => { e.preventDefault(); const c = el.querySelector('#suCode').value; show('online'); Online.join(c); };
